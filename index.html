@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Company Dashboard</title>
+  <style>
+    :root{--blue:#0f4c81;--blue2:#143a63;--turq:#00a9b7;--ink:#111827;--muted:#5b677a;--line:#d8e1eb;--soft:#f5f9fc;--ok:#087f5b;--mid:#b7791f;--bad:#c53030}
+    *{box-sizing:border-box} body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif} main{max-width:1180px;margin:auto;padding:34px 22px 56px}
+    .hero{border-bottom:4px solid var(--turq);padding:10px 0 26px;margin-bottom:22px}.eyebrow{font-size:13px;text-transform:uppercase;font-weight:800;letter-spacing:.08em;color:var(--turq)}h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:10px 0;color:var(--blue2)}.hero p{max-width:950px;color:#253044;line-height:1.65;font-size:17px}
+    .section{margin:24px 0;padding:22px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 10px 28px #0f4c8110}.section.alt{background:var(--soft)}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:16px}.title{display:flex;gap:12px}.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:#e5fbfd;color:var(--blue);border:1px solid #b8eef3;font-weight:900}.section h2{margin:0;color:var(--blue);font-size:24px}.sub{margin:5px 0 0;color:var(--muted);line-height:1.5}.objective{border-left:5px solid var(--turq);background:#eefbfc;padding:14px 16px;border-radius:8px;margin-bottom:16px}.objective b{color:var(--blue);text-transform:uppercase;font-size:12px;letter-spacing:.08em}.objective p{margin:6px 0 0;line-height:1.55}
+    .nav{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:#ffffffee;backdrop-filter:blur(8px);padding:10px 0;margin:16px 0}.nav a{text-decoration:none;text-align:center;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--blue);font-weight:800;background:#fff}.nav a:hover{border-color:var(--turq);color:#007c89}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{border:1px solid var(--line);background:#fff;border-radius:10px;padding:16px}.panel h3{margin:0 0 10px;color:var(--blue2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}.panel p{color:#253044;line-height:1.7}.pill{display:inline-block;border:1px solid #b8eef3;background:#e5fbfd;color:#075985;border-radius:999px;padding:7px 10px;margin:4px 6px 0 0;font-size:13px;font-weight:700}
+    .badge{white-space:nowrap;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:900;border:1px solid;text-transform:uppercase}.ok{background:#e6fcf5;color:var(--ok);border-color:#96f2d7}.mid{background:#fff8e6;color:var(--mid);border-color:#ffe08a}.bad{background:#fff0f0;color:var(--bad);border-color:#ffc9c9}
+    .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:14px}th{background:#eaf3fb;color:var(--blue2);text-transform:uppercase;font-size:12px;letter-spacing:.06em}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}tr:nth-child(even) td{background:#fbfdff}.pos{font-weight:800;color:#111827}.neg{font-weight:800;color:var(--bad)}
+    .bars{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:160px 1fr 110px;gap:10px;align-items:center;font-size:13px}.track{height:16px;background:#e5edf5;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--turq));border-radius:999px}.donut{width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--turq) 0 3.9%,var(--blue) 3.9% 100%);position:relative;margin:auto}.donut:after{content:"";position:absolute;inset:60px;background:#fff;border-radius:50%;border:1px solid var(--line)}.legend{display:grid;gap:8px;color:#253044}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}.chart{min-height:280px;display:flex;align-items:center;justify-content:center;gap:22px}.svg{width:100%;height:380px}.note{color:var(--muted);font-size:12px}.footer{color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+    @media(max-width:850px){.grid2,.nav{grid-template-columns:1fr}.head{display:block}.barrow{grid-template-columns:1fr}.chart{flex-direction:column}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">T&aacute;ndem evaluado</div>
+    <h1>Teampreneurship &amp; Customer Co-creation III</h1>
+    <p><strong>RA1.</strong> Somos capaces de desarrollar la actividad de nuestra team company de manera sostenible y profesional, creando una estrategia de empresa.</p>
+    <p><strong>RA2.</strong> Interiorizamos la generaci&oacute;n de valor financiero y mejoramos en sus diferentes dimensiones.</p>
+  </header>
+
+  <section class="section alt">
+    <div class="head"><div class="title"><div class="icon">RA</div><div><h2>Resultados de aprendizaje</h2><p class="sub">Base del t&aacute;ndem que vamos a evaluar.</p></div></div></div>
+    <div id="raTable"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><div class="title"><div class="icon">OBJ</div><div><h2>C&oacute;mo vamos a evaluarlo</h2><p class="sub">Seis indicadores: cinco miden tercero y el sexto mide el acumulado hist&oacute;rico desde primero.</p></div></div></div>
+    <div id="objectivesTable"></div>
+  </section>
+
+  <section class="section alt">
+    <div class="head"><div class="title"><div class="icon">2&ordm;</div><div><h2>Resumen de segundo: diagn&oacute;stico de empresa</h2><p class="sub">Punto de partida respecto a los indicadores que se eval&uacute;an en tercero.</p></div></div></div>
+    <div id="secondSummary"></div>
+  </section>
+
+  <nav class="nav" style="grid-template-columns:repeat(6,1fr)"><a href="#s1">Sostenibilidad</a><a href="#s2">Eficiencia</a><a href="#s3">ROI + OBV</a><a href="#s4">BCG</a><a href="#s5">Socios 3.º</a><a href="#s6">Hist&oacute;rico</a></nav>
+  <div id="app"></div>
+  <section class="section alt">
+    <div class="head"><div class="title"><div class="icon">2-3</div><div><h2>Comparativa final: segundo vs. tercero</h2><p class="sub">Lectura global de la evoluci&oacute;n de empresa por indicador.</p></div></div></div>
+    <div id="finalComparison"></div>
+  </section>
+  <footer class="footer">Dashboard local para la retrospectiva de Teampreneurship &amp; Customer Co-creation III.</footer>
+</main>
+
+<script>
+const rows=[
+["2","Active Activity / Aurea","Subvenciones y visitas domiciliarias","Recurrente","Activo","Proyecto",15361,5200,5,56,["Nico","Miquel","Adri"]],
+["2","Go On","Agenda comercial","Experimental","Activo","Perro",250,124.07,4,102,["Laia","Gisela"]],
+["2","Intra web","Servicios de p&aacute;ginas web y Google Maps","Recurrente","Parado","Proyecto",4160,3850,3,86,["Roy","Marcel"]],
+["2","Vezza","Ecommerce de gafas cristal azul","Experimental","Parado","Perro",0,-320,7,11,["Gemma","Ducamp"]],
+["2","Gold Coast","Ecommerce de bisuter&iacute;a","Experimental","Parado","Perro",35,-100,8,10,["Roy","Marcel","Adri","Uri"]],
+["2","Ursus Agency","Servicios de p&aacute;ginas web y SEO","Recurrente","Activo","Proyecto",7150,6570,6,14,["Nico","Adri","Ducamp"]],
+["2","Jewels And Wine","Intra emprendimiento","Recurrente","Parado","Vaca",17730,4630,2,0,["Gemma","Laia"]],
+["2","Intra wave","SaaS de llamadas con IA","Experimental","Parado","Interrogante",0,-122,1,40,["Nico","Marcel","Guillem"]],
+["2","Caterings","Caterings para empresas","Recurrente","Parado","Vaca",2429,1830,0,0,["Gisela","Miquel"]],
+["2","Foodtruck","Foodtruck eventos","Experimental","Parado","Vaca",1225,400,2,1,["Guillem","Marcel"]],
+["2","Sabor a Cal&ccedil;ot","Cal&ccedil;otades para empresas","Experimental","Parado","Perro",875,70,2,45,["Adri","Ducamp","Miquel","Roy","Laia","Gemma"]],
+["2","Nucleo","Bar de la Uni","Recurrente","Parado","Perro",1900,320,8,0,["Nico","Miquel","Adri","Laia","Gisela","Roy","Gemma","Ducamp","Guillem","Uri","Marcel"],11],
+["2","Barcelona Barata","Tarjeta de estudiantes","Experimental","Parado","Interrogante",0,0,1,19,["Uri"]],
+["3","Jeevana","Ecommerce de ropa Boho chic","Experimental","Parado","Perro",1535.28,-143.85,2,4,["Laia"]],
+["3","Xaloc","Tienda f&iacute;sica de ropa de verano","Experimental","Parado","Interrogante",2921.7,1000,1,10,["Miquel","Ginkko"]],
+["3","Salt","Intra emprendimiento","Recurrente","Parado","Vaca",3906,3906,2,4,["Gisela","Gemma"]],
+["3","Aurea","Talleres tecnol&oacute;gicos sobre brecha digital","Recurrente","Activo","Proyecto",80700,66711.05,14,192,["Nico","Uri","Miquel","Guillem","Adri"]],
+["3","La Movida","Pub de ocio nocturno","Experimental","Parado","Interrogante",1500,0,2,0,["Miquel","Ginkko"]],
+["3","Joyas y Sangr&iacute;a","Talleres experienciales de joyas y sangr&iacute;a","Recurrente","Activo","Proyecto",52391.78,7191.02,8,95,["Marcel","Roy"]],
+["3","Go On","Estudios de mercado","Experimental","Parado","Perro",0,0,3,101,["Gisela","Laia"]],
+["3","Ursus Agency","Servicios de p&aacute;ginas web y SEO","Recurrente","Parado","Proyecto",7191,6661,3,45,["Nico","Adri","Ducamp"]],
+["3","Publicidad","Servicios de publicidad y desarrollo web","Recurrente","Activo","Vaca",2000,2000,2,1,["Laia"]],
+["3","YET TO BE","Estilismo y producci&oacute;n visual","Experimental","Activo","Interrogante",0,0,1,30,["Gemma"]],
+["3","Turismo Gastron&oacute;mico","Rutas gastron&oacute;micas premium","Experimental","Activo","Interrogante",0,0,1,0,["Gisela"]]
+];
+const projects=rows.map((p,i)=>({id:i,curso:p[0],nombre:p[1],modelo:p[2],categoria:p[3],estado:p[4],bcg:p[5],facturacion:p[6],beneficio:p[7],lps:p[8],obvs:p[9],socios:p[10],divisor:p[11]||p[10].length,roi:p[9]?p[7]/p[9]:0}));
+const socios2=["Nico","Miquel","Adri","Laia","Gisela","Roy","Marcel","Gemma","Ducamp","Guillem","Uri"], socios3=["Laia","Miquel","Gisela","Gemma","Nico","Uri","Guillem","Adri","Marcel","Roy"];
+const money=v=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(v||0);
+const dec=(v,d=1)=>new Intl.NumberFormat("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d}).format(v||0);
+const pct=v=>dec(v)+"%";
+const sum=(a,k)=>a.reduce((t,x)=>t+(x[k]||0),0), byCurso=c=>projects.filter(p=>p.curso===c);
+const cash=v=>`<span class="${v<0?"neg":"pos"}">${money(v)}</span>`;
+const badge=s=>`<span class="badge ${s==="COMPLERT"?"ok":s==="NO COMPLERT"?"bad":"mid"}">${s}</span>`;
+function table(rows,cols){return `<div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function bars(rows,key,max,label){return `<div class="bars">${rows.map(r=>`<div class="barrow"><b>${r.nombre||r.socio||r.bcg}</b><div class="track"><div class="fill" style="width:${Math.max(2,Math.abs(r[key])/(max||1)*100)}%"></div></div><span>${label(r[key],r)}</span></div>`).join("")}</div>`}
+function summary(c){const r=byCurso(c),f=sum(r,"facturacion"),b=sum(r,"beneficio"),o=sum(r,"obvs"),l=sum(r,"lps");return{facturacion:f,beneficio:b,obvs:o,lps:l,margen:f?b/f*100:0,roi:o?b/o:0}}
+function partnerShare(){const out=Object.entries({2:socios2,3:socios3}).flatMap(([c,ss])=>ss.map(s=>({curso:c,socio:s,nombre:s,proyectos:0,facturacion:0,beneficio:0,obvs:0,lps:0})));projects.forEach(p=>p.socios.forEach(s=>{const r=out.find(x=>x.curso===p.curso&&x.socio===s);if(r){r.proyectos++;r.facturacion+=p.facturacion/p.divisor;r.beneficio+=p.beneficio/p.divisor;r.obvs+=p.obvs/p.divisor;r.lps+=p.lps/p.divisor}}));out.find(r=>r.curso==="2"&&r.socio==="Uri").beneficio=-25;out.forEach(r=>r.roi=r.obvs?r.beneficio/r.obvs:0);return out}
+const r2=summary("2"), r3=summary("3"), second=byCurso("2"), third=byCurso("3"), reparto=partnerShare();
+const historico=[
+["Adri&agrave;",165,16,66,26214.46,17603.11,60,98],
+["Nico V",167,17,67,29962.59,19320.48,69,99],
+["Guillem",134,15,64,24690.54,17086.24,60,95],
+["Gemma",140,15,67,15230.60,6323.84,62,93],
+["Gisela",153,15,66,9459.72,6676.66,62,89],
+["Laia",185,17,70,20186.45,6706.14,100,97],
+["Uri",132,16,65,19804.33,15230.73,66,96],
+["Roy",189,17,66,34481.66,13120.12,68,99],
+["Marcel",167,17,66,33871.76,12521.10,69,99],
+["Miquel",174,17,67,29768.81,17733.08,87,99]
+].map(r=>{const obvPct=r[1]/150*100, factPct=r[4]/15000*100, benPct=r[5]/7500*100;return{socio:r[0],obv:r[1],facturacion:r[4],beneficio:r[5],obvPct,factPct,benPct,obvWeight:obvPct*.3,factWeight:factPct*.2,benWeight:benPct*.5,bottom:obvPct*.3+factPct*.2+benPct*.5,roi:r[1]?r[5]/r[1]:0,cumpleTres:r[1]>=150&&r[4]>=15000&&r[5]>=7500}});
+const historicoTotal={socio:"Total",obv:1712,facturacion:252451.95,beneficio:139704.47,obvPct:1712/(150*10)*100,factPct:252451.95/(15000*10)*100,benPct:139704.47/(7500*10)*100,bottom:0,roi:139704.47/1712,cumpleTres:true};
+historicoTotal.obvWeight=historicoTotal.obvPct*.3;
+historicoTotal.factWeight=historicoTotal.factPct*.2;
+historicoTotal.benWeight=historicoTotal.benPct*.5;
+historicoTotal.bottom=historicoTotal.obvWeight+historicoTotal.factWeight+historicoTotal.benWeight;
+const objectives=[
+["Sostenibilidad: recurrente vs. experimental","INDICADOR 1 (Finanzas)","Lograr que al menos el 20% de la facturaci&oacute;n total provenga de proyectos experimentales."],
+["Eficiencia comercial: OBV vs. beneficio","INDICADOR 2 (Visitas)","Lograr que el 100% de los proyectos con m&aacute;s de 40 OBV tengan beneficio positivo de 400&euro;."],
+["ROI del tiempo comercial + volumen de OBV","INDICADOR 2 (Valor a&ntilde;adido)","Elevar el ROI comercial medio a un m&iacute;nimo de 50&euro; de beneficio por OBV, revisando tambi&eacute;n el volumen de visitas."],
+["Dispersi&oacute;n de aprendizaje vs. BCG","INDICADOR 1 (Estrategia)","Asegurar que m&aacute;s del 60% de los LP est&eacute;n en proyectos activos."],
+["Comparativa por socios de tercero","INDICADORES 1 y 2 (Cultura)","Que cada socio logre 50 OBV y 3.500&euro; de beneficio en tercero."],
+["Acumulado hist&oacute;rico desde primero","INDICADORES 1 y 2 (Cultura y valor financiero)","Comprobar si cada socio alcanza 150 OBV, 15.000&euro; de facturaci&oacute;n y 7.500&euro; de beneficio acumulado, y medir su ROI hist&oacute;rico."]
+];
+document.getElementById("raTable").innerHTML=table([
+["RA1","Tenemos la capacidad de combinar proyectos experimentales con proyectos que generan ingresos de manera recurrente para as&iacute; financiar nuestras actividades de aprendizaje y proyectos (viajes de aprendizaje, inversi&oacute;n en proyectos, sesiones estrat&eacute;gicas...). Estos proyectos son de cada vez m&aacute;s complejidad y alcance."],
+["RA1","Realizar visitas a empresas para encontrar clientes potenciales se ha consolidado en la cultura de nuestra empresa. Como resultado de ello, cada una tenemos por lo menos 150 visitas con sus respectivos post motorolas (desde el inicio de 1.º) y el valor a&ntilde;adido que ofrecemos ha incrementado."],
+["RA2","Al finalizar el a&ntilde;o, hemos conseguido 15.000&euro; de facturaci&oacute;n y 50% de margen bruto por cada socio."]
+],[["RA",r=>`<strong>${r[0]}</strong>`],["Resultado de aprendizaje / evidencia",r=>r[1]]]);
+document.getElementById("objectivesTable").innerHTML=table(objectives,[["An&aacute;lisis / m&eacute;trica",r=>`<strong>${r[0]}</strong>`],["Indicador que mide",r=>`<strong>${r[1]}</strong>`],["Objetivo de tercero",r=>r[2]]]);
+const expShare2=sum(second.filter(p=>p.categoria==="Experimental"),"facturacion")/r2.facturacion*100, activeLp2=sum(second.filter(p=>p.estado==="Activo"),"lps")/r2.lps*100, highObv2=second.filter(p=>p.obvs>40), socios2Rows=reparto.filter(r=>r.curso==="2");
+document.getElementById("secondSummary").innerHTML=`<div class="grid2"><div class="panel"><h3>Diagn&oacute;stico ejecutivo</h3><p>Segundo cierra con ${money(r2.facturacion)} de facturaci&oacute;n, ${money(r2.beneficio)} de beneficio, ${dec(r2.obvs,0)} OBV y ${dec(r2.lps,0)} LP. El punto de partida muestra buen resultado financiero, pero poca sostenibilidad experimental y reparto desigual.</p><span class="pill">Margen 2.º: ${pct(r2.margen)}</span><span class="pill">ROI 2.º: ${dec(r2.roi)} €/OBV</span></div><div class="panel"><h3>Lectura para tercero</h3><p>La mejora debe centrarse en convertir visitas en beneficio, mover aprendizaje hacia proyectos activos y equilibrar la contribuci&oacute;n de los socios.</p></div></div>`+table([
+["1. Sostenibilidad",`${pct(expShare2)} de facturaci&oacute;n experimental`,"NO COMPLERT","Demasiada dependencia del recurrente."],
+["2. Eficiencia comercial",`${highObv2.filter(p=>p.beneficio>=400).length}/${highObv2.length} proyectos >40 OBV con beneficio m&iacute;nimo`,"PARCIALMENT COMPLERT","Actividad comercial con conversi&oacute;n irregular."],
+["3. ROI + OBV",`${dec(r2.roi)} €/OBV con ${dec(r2.obvs,0)} OBV`,"COMPLERT","Buen ROI medio, pero volumen poco equilibrado."],
+["4. Aprendizaje vs. BCG",`${pct(activeLp2)} de LP en proyectos activos`,"NO COMPLERT","Demasiado aprendizaje en proyectos parados o Perro."],
+["5. Socios 3.º",`${socios2Rows.filter(r=>r.obvs>=50&&r.beneficio>=3500).length}/${socios2Rows.length} socios cumplen el objetivo anual`,"NO COMPLERT","Reparto desigual; Uri termina en negativo."]
+],[["Indicador",r=>`<strong>${r[0]}</strong>`],["Resultado de 2.º",r=>r[1]],["Estado",r=>badge(r[2])],["Conclusi&oacute;n",r=>r[3]]]);
+function section(id,title,sub,status,num,obj,body){return `<section id="${id}" class="section"><div class="head"><div class="title"><div class="icon">${num}</div><div><h2>${title}</h2><p class="sub">${sub}</p></div></div>${badge(status)}</div><div class="objective"><b>Objetivo del indicador</b><p>${obj}</p></div>${body}</section>`}
+const sost=["Recurrente","Experimental"].map(cat=>{const x=third.filter(p=>p.categoria===cat),f=sum(x,"facturacion"),b=sum(x,"beneficio");return{categoria:cat,nombre:cat,proyectos:x.length,facturacion:f,peso:f/r3.facturacion*100,beneficio:b,margen:f?b/f*100:0}});
+const exp=sost.find(x=>x.categoria==="Experimental"), rec=sost.find(x=>x.categoria==="Recurrente");
+const bcg=Object.values(third.reduce((a,p)=>{a[p.bcg]??={bcg:p.bcg,nombre:p.bcg,proyectos:0,facturacion:0,beneficio:0,lps:0,obvs:0};a[p.bcg].proyectos++;["facturacion","beneficio","lps","obvs"].forEach(k=>a[p.bcg][k]+=p[k]);return a},{}));
+function scatter(){let w=640,h=380,p=62,maxX=Math.max(...bcg.map(x=>x.obvs))*1.12,maxY=Math.max(...bcg.map(x=>x.beneficio))*1.18,colors={Proyecto:"#00a9b7",Vaca:"#0f4c81",Interrogante:"#7c9fbf",Perro:"#c53030"};let ticksX=[0,100,200,300,400],ticksY=[0,25000,50000,75000];return `<svg class="svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Mapa de dispersión BCG"><rect x="0" y="0" width="${w}" height="${h}" fill="#fbfdff"/><text x="${w/2}" y="24" text-anchor="middle" fill="#143a63" font-size="15" font-weight="700">OBV vs. beneficio por estado BCG</text>${ticksX.map(t=>{let x=p+t/maxX*(w-p-36);return`<line x1="${x}" y1="${p-18}" x2="${x}" y2="${h-p}" stroke="#e2e8f0"/><text x="${x}" y="${h-p+24}" text-anchor="middle" fill="#5b677a" font-size="11">${t}</text>`}).join("")}${ticksY.map(t=>{let y=h-p-t/maxY*(h-p-44);return`<line x1="${p}" y1="${y}" x2="${w-36}" y2="${y}" stroke="#e2e8f0"/><text x="${p-10}" y="${y+4}" text-anchor="end" fill="#5b677a" font-size="11">${Math.round(t/1000)}k</text>`}).join("")}<line x1="${p}" y1="${h-p}" x2="${w-36}" y2="${h-p}" stroke="#9fb3c8" stroke-width="1.5"/><line x1="${p}" y1="${p-18}" x2="${p}" y2="${h-p}" stroke="#9fb3c8" stroke-width="1.5"/><text x="${w/2}" y="${h-10}" text-anchor="middle" fill="#143a63" font-size="12" font-weight="700">OBV</text><text x="16" y="${h/2}" transform="rotate(-90 16 ${h/2})" text-anchor="middle" fill="#143a63" font-size="12" font-weight="700">Beneficio</text>${bcg.map((d,i)=>{let x=p+d.obvs/maxX*(w-p-36),y=h-p-d.beneficio/maxY*(h-p-44),r=12+d.lps*1.6,labelY=y-(r+8);if(labelY<42)labelY=y+r+16;return`<circle cx="${x}" cy="${y}" r="${r}" fill="${colors[d.bcg]}" opacity=".78" stroke="#fff" stroke-width="2"><title>${d.bcg}: ${d.obvs} OBV, ${money(d.beneficio)}, ${d.lps} LP</title></circle><text x="${x}" y="${labelY}" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">${d.bcg}</text>`}).join("")}</svg>`}
+document.getElementById("app").innerHTML=
+section("s1","1. Sostenibilidad: recurrente vs. experimental","Medici&oacute;n espec&iacute;fica de la cartera de tercero.",exp.peso>=20?"COMPLERT":"NO COMPLERT","1",objectives[0][2],`<div class="grid2"><div class="panel"><h3>An&aacute;lisis</h3><p>En tercero, la cartera experimental representa ${pct(exp.peso)} de la facturaci&oacute;n total. El objetivo del 20% no se cumple: la facturaci&oacute;n est&aacute; concentrada en proyectos recurrentes, especialmente Aurea y Joyas y Sangr&iacute;a.</p><span class="pill">Experimental: ${money(exp.facturacion)}</span><span class="pill">Recurrente: ${money(rec.facturacion)}</span></div><div class="panel"><h3>Recurrente vs. experimental</h3><div class="chart"><div class="donut"></div><div class="legend"><div><i style="background:var(--turq)"></i>Experimental ${pct(exp.peso)}</div><div><i style="background:var(--blue)"></i>Recurrente ${pct(rec.peso)}</div></div></div></div></div>`+table(sost,[["Categor&iacute;a",r=>r.categoria],["Proyectos",r=>r.proyectos],["Facturaci&oacute;n",r=>cash(r.facturacion)],["% total",r=>pct(r.peso)],["Beneficio",r=>cash(r.beneficio)],["Margen",r=>pct(r.margen)]]))+
+section("s2","2. Eficiencia comercial: OBV vs. beneficio","Proyectos de tercero con m&aacute;s de 40 OBV.",third.filter(p=>p.obvs>40).every(p=>p.beneficio>=400)?"COMPLERT":"PARCIALMENT COMPLERT","2",objectives[1][2],`<div class="grid2"><div class="panel"><h3>Proyectos de tercero</h3>${table(third,[["Proyecto",r=>r.nombre],["OBV",r=>r.obvs],["Beneficio",r=>cash(r.beneficio)],["Resultado",r=>r.obvs>40?badge(r.beneficio>=400?"COMPLERT":"NO COMPLERT"):"Fuera de umbral"]])}</div><div class="panel"><h3>Conclusi&oacute;n</h3><p>Aurea, Joyas y Sangr&iacute;a y Ursus superan 40 OBV con beneficio positivo. Go On acumula 101 OBV sin beneficio, por eso el objetivo queda parcialmente cumplido.</p>${bars([...third].sort((a,b)=>b.obvs-a.obvs),"obvs",192,v=>dec(v,0)+" OBV")}</div></div>`) +
+section("s3","3. ROI del tiempo comercial: €/OBV y volumen de OBV","ROI y n&uacute;mero de OBV se analizan juntos.",r3.roi>=50?"COMPLERT":"PARCIALMENT COMPLERT","3",objectives[2][2],`<div class="grid2"><div class="panel"><h3>ROI + OBV por proyecto</h3>${table(third,[["Proyecto",r=>r.nombre],["OBV",r=>r.obvs],["Beneficio",r=>cash(r.beneficio)],["€/OBV",r=>dec(r.roi)],["Lectura",r=>r.obvs>40&&r.roi<10?"Mucho volumen, poco retorno":r.roi>50?"Alta conversi&oacute;n":"Seguimiento"]])}</div><div class="panel"><h3>Conclusi&oacute;n</h3><p>El ROI medio de tercero es ${dec(r3.roi)} €/OBV. Go On tiene mucho volumen sin beneficio; Aurea combina volumen alto con retorno alto.</p>${bars([...third].filter(p=>p.obvs>0).sort((a,b)=>b.roi-a.roi),"roi",Math.max(...third.map(p=>p.roi)),v=>dec(v)+" €/OBV")}</div></div>`) +
+section("s4","4. Dispersi&oacute;n de aprendizaje vs. BCG","LP, OBV y beneficio agregados por estado BCG.",(sum(third.filter(p=>p.estado==="Activo"),"lps")/r3.lps*100)>60?"COMPLERT":"NO COMPLERT","4",objectives[3][2],`<div class="panel"><h3>Distribuci&oacute;n BCG tercero</h3>${table(bcg,[["BCG",r=>r.bcg],["Proyectos",r=>r.proyectos],["LP",r=>r.lps],["OBV",r=>r.obvs],["Facturaci&oacute;n",r=>cash(r.facturacion)],["Beneficio",r=>cash(r.beneficio)]])}</div><div class="panel" style="margin-top:16px"><h3>Mapa de dispersi&oacute;n</h3>${scatter()}<p class="note">Eje X: OBV. Eje Y: beneficio. Tama&ntilde;o: LP acumulados.</p></div>`) +
+section("s5","5. Comparativa por socios de tercero","Reparto prorrateado de tercero por socio. Objetivo: 50 OBV y 3.500&euro; de beneficio.","PARCIALMENT COMPLERT","5",objectives[4][2],`<div class="panel"><h3>Rendimiento prorrateado 3.º</h3>${bars(reparto.filter(r=>r.curso==="3").sort((a,b)=>b.beneficio-a.beneficio),"beneficio",Math.max(...reparto.filter(r=>r.curso==="3").map(r=>r.beneficio)),money)}</div>`+table(reparto.filter(r=>r.curso==="3").sort((a,b)=>b.beneficio-a.beneficio),[["Socio",r=>r.socio],["Proyectos",r=>r.proyectos],["OBV pror.",r=>dec(r.obvs)],["Facturaci&oacute;n pror.",r=>cash(r.facturacion)],["Beneficio pror.",r=>cash(r.beneficio)],["Cumple 3.º",r=>badge(r.obvs>=50&&r.beneficio>=3500?"COMPLERT":"NO COMPLERT")],["€/OBV",r=>dec(r.roi)]]))+
+section("s6","6. Acumulado hist&oacute;rico desde primero","Medici&oacute;n acumulada de OBV, facturaci&oacute;n, beneficio y porcentaje de cumplimiento por socio.","PARCIALMENT COMPLERT","6",objectives[5][2],`<div class="grid2"><div class="panel"><h3>Lectura global</h3><p>El total hist&oacute;rico suma ${dec(historicoTotal.obv,0)} OBV, ${money(historicoTotal.facturacion)} de facturaci&oacute;n y ${money(historicoTotal.beneficio)} de beneficio. El ROI hist&oacute;rico de empresa es ${dec(historicoTotal.roi)} €/OBV.</p><span class="pill">OBV: ${dec(historicoTotal.obv,0)}</span><span class="pill">Facturaci&oacute;n: ${money(historicoTotal.facturacion)}</span><span class="pill">Beneficio: ${money(historicoTotal.beneficio)}</span></div><div class="panel"><h3>Bottom line ponderado</h3><p>El 100% equivale a conseguir 150 OBV, 15.000&euro; de facturaci&oacute;n y 7.500&euro; de beneficio. El c&aacute;lculo pondera OBV al 30%, facturaci&oacute;n al 20% y beneficio al 50%. Si una persona supera el m&iacute;nimo, su porcentaje tambi&eacute;n supera el 100%.</p></div></div>`+table(historico,[["Socio",r=>`<strong>${r.socio}</strong>`],["OBV<br><span class=\"note\">peso 30%</span>",r=>`${dec(r.obv,0)}<br><span class="note">${dec(r.obvPct,0)}% cumpl.</span>`],["Facturaci&oacute;n<br><span class=\"note\">peso 20%</span>",r=>`${cash(r.facturacion)}<br><span class="note">${dec(r.factPct,0)}% cumpl.</span>`],["Beneficio<br><span class=\"note\">peso 50%</span>",r=>`${cash(r.beneficio)}<br><span class="note">${dec(r.benPct,0)}% cumpl.</span>`],["Bottom line",r=>`${dec(r.bottom,0)}%`],["Estado",r=>badge(r.cumpleTres?"COMPLERT":"PARCIALMENT COMPLERT")]])+table([historicoTotal],[["Total OBV<br><span class=\"note\">peso 30%</span>",r=>`${dec(r.obv,0)}<br><span class="note">${dec(r.obvPct,0)}% cumpl.</span>`],["Total facturaci&oacute;n<br><span class=\"note\">peso 20%</span>",r=>`${cash(r.facturacion)}<br><span class="note">${dec(r.factPct,0)}% cumpl.</span>`],["Total beneficio<br><span class=\"note\">peso 50%</span>",r=>`${cash(r.beneficio)}<br><span class="note">${dec(r.benPct,0)}% cumpl.</span>`],["Bottom line total",r=>`${dec(r.bottom,0)}%`],["ROI hist&oacute;rico",r=>`${dec(r.roi)} €/OBV`]]));
+const expShare3=sum(third.filter(p=>p.categoria==="Experimental"),"facturacion")/r3.facturacion*100;
+const activeLp3=sum(third.filter(p=>p.estado==="Activo"),"lps")/r3.lps*100;
+const highObv3=third.filter(p=>p.obvs>40);
+const socios3Rows=reparto.filter(r=>r.curso==="3");
+document.getElementById("finalComparison").innerHTML=table([
+["1. Sostenibilidad",`${pct(expShare2)} experimental`,` ${pct(expShare3)} experimental`,"Empeora el peso relativo experimental: tercero crece mucho, pero por recurrentes grandes."],
+["2. Eficiencia comercial",`${highObv2.filter(p=>p.beneficio>=400).length}/${highObv2.length} proyectos cumplen`,`${highObv3.filter(p=>p.beneficio>=400).length}/${highObv3.length} proyectos cumplen`,"Mejora la conversi&oacute;n, aunque Go On sigue siendo volumen sin retorno."],
+["3. ROI + OBV",`${dec(r2.roi)} €/OBV · ${dec(r2.obvs,0)} OBV`,`${dec(r3.roi)} €/OBV · ${dec(r3.obvs,0)} OBV`,"Tercero mejora claramente ROI y mantiene volumen comercial alto."],
+["4. Aprendizaje vs. BCG",`${pct(activeLp2)} LP activos`,`${pct(activeLp3)} LP activos`,"Tercero supera el umbral del 60% y coloca m&aacute;s aprendizaje en proyectos vivos."],
+["5. Socios 3.º",`${socios2Rows.filter(r=>r.obvs>=50&&r.beneficio>=3500).length}/${socios2Rows.length} cumplen`,`${socios3Rows.filter(r=>r.obvs>=50&&r.beneficio>=3500).length}/${socios3Rows.length} cumplen`,"Hay mejora individual, pero el objetivo por socio sigue parcialmente cumplido."],
+["6. Hist&oacute;rico desde 1.º","Sin medici&oacute;n completa en este dashboard",`${historico.filter(r=>r.cumpleTres).length}/${historico.length} cumplen los 3 objetivos · ROI ${dec(historicoTotal.roi)} €/OBV`,"El acumulado valida la evoluci&oacute;n de largo plazo y separa el objetivo hist&oacute;rico del objetivo espec&iacute;fico de tercero."]
+],[["Indicador",r=>`<strong>${r[0]}</strong>`],["2.º curso",r=>r[1]],["3.º curso",r=>r[2]],["Conclusi&oacute;n",r=>r[3]]]);
+</script>
+</body>
+</html>
